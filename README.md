@@ -39,7 +39,7 @@ npx json-server@0.17.4 --watch src/db.json --port 3005
 
 The JSON Server-backed component expects the API at `http://localhost:3005/todos`.
 
-The Firebase example uses configuration in `src/firebase.js`. Configure your own Firebase project and verify Realtime Database security rules before use. Client-side Firebase configuration is not a substitute for database access rules.
+The Firebase example currently contains project-specific client configuration in `src/firebase.js`. Replace it with your own Firebase project configuration before reuse, restrict the browser API key where supported, and verify Realtime Database security rules. A Firebase web API key is not a server-side secret; database rules and provider restrictions are the actual access controls.
 
 ## Project status
 
@@ -67,6 +67,6 @@ npm start
 npx json-server@0.17.4 --watch src/db.json --port 3005
 ```
 
-Firebase необходимо настроить под собственный проект и проверить правила доступа к Realtime Database. Не используйте реальные пользовательские данные в демонстрационной конфигурации.
+В `src/firebase.js` уже записана конфигурация конкретного Firebase-проекта. Перед повторным использованием замените её своей, ограничьте browser API key там, где это поддерживается, и обязательно проверьте правила доступа к Realtime Database. Firebase web API key сам по себе не является серверным секретом: доступ защищают правила базы данных и ограничения провайдера.
 
 </details>
